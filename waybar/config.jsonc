@@ -1,0 +1,108 @@
+{
+    "layer": "top",
+    "position": "top",
+    "mod": "dock",
+    "exclusive": true,
+    "passthrough": false,
+    "gtk-layer-shell": true,
+    "height": 20,
+    "margin": 2,
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+    "modules-center": [
+
+        "clock",
+    ],
+    "modules-right": [
+        "tray",
+        "cpu",
+        "memory",
+        "disk",
+        "pulseaudio",
+        "pulseaudio#microphone"
+    ],
+
+    //   modulos
+    "cpu": {
+        "interval": 10,
+        "format": "{usage}% ",
+        "max-length": 10
+    },
+    "clock": {
+      "format-alt": "{:%A %B %d, %R}  ",
+      "tooltip-format": "<tt><small>{calendar}</small></tt>",
+      "interval": 60,
+      "timezone": "America/Argentina/Mendoza"
+    },
+    "disk": {
+      "format": "{percentage_used}% ",
+    },
+    "memory": {
+      "format": "{percentage}% ",
+    },
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        // "format-icons": {
+        //     "1": "󰈹",
+        //     "2": "",
+        //     "3": "󰓇",
+        //     "4": "",
+        //     "5": "󰈙",
+        // },
+        // "persistent_workspaces": {
+        //     "*": 5
+        // }
+    },
+    "hyprland/window": {
+        "format": "{title}",
+        "rewrite": {
+          "(.*) — Mozilla Firefox": "󰈹  $1",
+          "vi (.*)": "  $1",
+          "Spotify Premium": "󰓇  Spotify",
+        }
+    },
+    "tray": {
+      "icon-size": 21,
+      "spacing": 10,
+      "icons": {
+          "blueman": "bluetooth",
+          "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png",
+          "spotify": "$HOME/.local/share/icons/16x16/apps/spotify.png"
+      }
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "tooltip": false,
+        "format-muted": " Muted",
+        "on-click": "pamixer -t",
+        "on-scroll-up": "pamixer -i 5",
+        "on-scroll-down": "pamixer -d 5",
+        "scroll-step": 100,
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": [
+                "",
+                "",
+                ""
+            ]
+        }
+    },
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": " Muted",
+        "on-click": "pamixer --default-source -t",
+        "on-scroll-up": "pamixer --default-source -i 5",
+        "on-scroll-down": "pamixer --default-source -d 5",
+        "scroll-step": 5
+    },
+}
